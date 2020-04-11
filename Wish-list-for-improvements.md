@@ -1,0 +1,4 @@
+This page logs some things for which the developers have identified as future wishes to add|improve|implement in the MetaboQC package.
+
+1. implement a ppca(), probabilistic PCA analysis as currently we are imputing missingness in metabolite data as median estimates - for the purposes of the PCA only.
+2. address the address the relevance of RUNDAY and MS_method tag as a runday batch variable in Metabolon data sets.
