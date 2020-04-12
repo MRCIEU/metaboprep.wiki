@@ -1,5 +1,3 @@
-# Detailed MetaboQC pipeline steps
-
 This is a detailed log of the steps that the MetaboQC pipeline takes to process data from Nightingale, Metabolon or any other platform. 
 
 ## (1) data format
