@@ -159,7 +159,7 @@ The parameter file includes 16 arguments:
 			1. extract feature ids for c("xenobiotics", "Xenobiotics") in feature annotation data column "SUPER_PATHWAY"
 		(b) If platform is Nightingale
 			1. extract feature ids for "derived_features" in the feature annotation data 
-				- do so if the "derived_var_exclusion" variable set to TRUE as defined by value (12) in step 1
+				- do so if the "derived_var_exclusion" variable set to TRUE as defined by paramter value 12
 		(c) run function sample.sum.stats()
 			1. estimate sample missingness with function sample.missingness()
 				- remove xenobiotics or derived variables as defined above in steps 1.a and 1.b above
@@ -167,7 +167,7 @@ The parameter file includes 16 arguments:
 				- estimate TSA for all features (to the exclusion of those excluded by 1.a and 1.b above )
 				- estimate TSA for all complete (no missingness) features (to the exclusion of those excluded by steps 1.a and 1.b above )
 			3. outliers count with function sample.outliers(); uses function outlier.matrix() internally.
-				- defaults at 5SD from the mean, this estimates the number of outlier features a sample has.
+				- defaults at 5IQR from the median, this estimates the number of outlier features a sample has.
 		(d) add sample stats to sample annotation data frame
 		(e) write sample annotation with sumstats to file
 	2) features
@@ -247,23 +247,22 @@ The parameter file includes 16 arguments:
 		(h) re-estimate feature missingness
 		(i) exclude features with user defined missingness threshold (default >= 0.2)
 		(j) estimate total peak area | abundance
-		(k) if parameter 1.9 is NOT NA
+		(k) if parameter value 9 is NOT NA
 			1. exclude samples on user defined SD units from the mean (default is 5 SD from mean)
 		(l) identify outliers at each feature with function outlier.matrix()
-			1. identified using interquartile range unit distances and median estimates. (parameter 1.10)
-		(m) how to treat outliers before estimating PCs, and only for PCs
-			1. parameter 1.11
-			2. "leave_be": do nothing to outliers at each feature
-			3. "turn_NA": turn outlier values to NA, which means they will be median imputed for the PCA
-			4. "winsorize": winsorize the outliers to the 100th quantile of all remaining (non-outlying) values at a feature.
+			1. identified using interquartile range unit distances and median estimates. (parameter value 10)
+		(m) how to treat outliers before estimating PCs, and only for PCs as defined by parameter value 11
+			1. "leave_be": do nothing to outliers at each feature
+			2. "turn_NA": turn outlier values to NA, which means they will be median imputed for the PCA
+			3. "winsorize": winsorize the outliers to the 100th quantile of all remaining (non-outlying) values at a feature.
 		(n) identify independent | representative feature
-			5. run function feature.sum.stats(), which runs function tree_and_independent_features()
-			6. extract indepenent feature ids
+			1. run function feature.sum.stats(), which runs function tree_and_independent_features()
+			2. extract indepenent feature ids
 		(o) estimate PCs
-			7. run function pc.and.outliers()
+			1. run function pc.and.outliers()
 		(p) if parameter 1.12 is NOT NA
-			8. identify PC outliers with estimated acceleration factor or a minimum of 2 PCs, default is 5SD from mean
-		(q) place exclusion features (step 10.1) back into data frame
+			1. identify PC outliers with estimated acceleration factor or a minimum of 2 PCs, default is 5SD from mean
+		(q) place exclusion features (step 2.a.) back into data frame
 		
 ### (4.6) estimate summary statistics on filtered data
 
