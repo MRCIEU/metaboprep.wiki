@@ -89,7 +89,7 @@ The parameter file includes 16 arguments:
 
 ## (4) pipeline steps - in detail
 
-### (I) intiate
+### (4.1) intiate
 
 	1) check for parameter file
 	2) record date
@@ -98,7 +98,7 @@ The parameter file includes 16 arguments:
 	5) start a log file - placed in the newly made metaboprep data directory.
 	6) process remaining arguments in the parameter file
 	
-### (II) read in the data
+### (4.2) read in the data
 
 	1) evaluate if METABOLITE data file is a flat text file or excel file
 		(a) if provided file is a flat text file
@@ -125,7 +125,7 @@ The parameter file includes 16 arguments:
 		(b) if yes and platform is declared as Metabolon
 			1. read in data with the function read.in.metabolon()
 			
-### (III) data normalization
+### (4.3) data normalization
 
 	1) if platform (parameter value 6) declared as Metabolon
 		(a) if "feat_anno_run_mode_col" (parameter value 15) is NOT NA 
@@ -152,7 +152,7 @@ The parameter file includes 16 arguments:
 			2. save the "raw" data read in on step (II) as mydata$raw_metabolitedata
 			3. define the normalized data as the defualt|primary data mydata$metabolitedata
 
-### (IV) estimate summary statistics on initial or pre-filtered data
+### (4.4) estimate summary statistics on initial or pre-filtered data
 
 	1) samples
 		(a) If platform is Metabolon
@@ -231,7 +231,7 @@ The parameter file includes 16 arguments:
 	5) write the variance explained by each PC to file
 	6) save feature|metabolite tree Robj to file
 
-### (V) perform data filtering
+### (4.5) perform data filtering
 
 	1) identify feature exclusions
 		(a) if Metabolon exclude SUPER_PATHWAY features associated with c("xenobiotics", "Xenobiotics")
@@ -265,14 +265,14 @@ The parameter file includes 16 arguments:
 			8. identify PC outliers with estimated acceleration factor or a minimum of 2 PCs, default is 5SD from mean
 		(q) place exclusion features (step 10.1) back into data frame
 		
-### (VI) estimate summary statistics on filtered data
+### (4.6) estimate summary statistics on filtered data
 
 	1) Repeat steps found in (IV), but on the filtered data set produced by step (V).
 
-### (VII) generate HTML report
+### (4.7) generate HTML report
 
 	1) Run function generate_report()
 
-### (VIII) plot data distribution and summary stats for each metabolite to PDF
+### (4.8) plot data distribution and summary stats for each metabolite to PDF
 
 	1) Run function feature_plots()
