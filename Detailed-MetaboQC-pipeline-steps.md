@@ -271,8 +271,8 @@ The parameter file includes 16 arguments:
 
 ### (4.7) generate HTML report
 
-	1) Run function generate_report()
+	1) generate the HTML report by running function generate_report()
 
-### (4.8) plot data distribution and summary stats for each metabolite to PDF
+### (4.8) plot each metabolites
 
-	1) Run function feature_plots()
+	1) plot data distributions and summary statistics for each metabolite to PDF by running function feature_plots()
